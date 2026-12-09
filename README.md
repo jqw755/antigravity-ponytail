@@ -9,6 +9,8 @@ Antigravity IDE 全局插件，基于 [DietrichGebert/ponytail](https://github.c
 - `skills/ponytail-review/`：代码改动审查（读取关联调用方，检查 Bug、安全、负载、测试、性能与精简度，只读）
 - `skills/ponytail-audit/`：全库或模块级质量与冗余审计（只读，最多前 20 项）
 - `skills/ponytail-debt/`：扫描 `shortcut:` / `ponytail:` 权衡注释，生成技术债台账（只读）
+- `backup/GEMINI.md`：全局个人开发与协作规范备份（存放于 `backup/` 下，避免被插件系统自动重复加载）
+- `backup/agy-fast-AGENTS.md`：精简优化后的 `agy-fast` 规则备份（存放于 `backup/` 下，避免被插件系统自动重复加载）
 
 ## 换新电脑一键恢复
 
@@ -16,12 +18,18 @@ Antigravity IDE 全局插件，基于 [DietrichGebert/ponytail](https://github.c
 
 ```powershell
 git clone https://github.com/jqw755/antigravity-ponytail.git "$HOME\.gemini\config\plugins\ponytail"
+Copy-Item "$HOME\.gemini\config\plugins\ponytail\backup\GEMINI.md" "$HOME\.gemini\config\GEMINI.md" -Force
+# 安装 agy-fast 后覆盖其优化规则：
+Copy-Item "$HOME\.gemini\config\plugins\ponytail\backup\agy-fast-AGENTS.md" "$HOME\.gemini\config\plugins\agy-fast\rules\AGENTS.md" -Force
 ```
 
 **macOS / Linux**
 
 ```bash
 git clone https://github.com/jqw755/antigravity-ponytail.git ~/.gemini/config/plugins/ponytail
+cp ~/.gemini/config/plugins/ponytail/backup/GEMINI.md ~/.gemini/config/GEMINI.md
+# 安装 agy-fast 后覆盖其优化规则：
+cp ~/.gemini/config/plugins/ponytail/backup/agy-fast-AGENTS.md ~/.gemini/config/plugins/agy-fast/rules/AGENTS.md
 ```
 
 **日常同步更新**
